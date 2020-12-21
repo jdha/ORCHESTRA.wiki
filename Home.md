@@ -1,10 +1,8 @@
-Welcome to the ORCHESTRA wiki!
+## ORCHESTRA
 
-Testing of the SZT config
+### Testing the SZT configuration
 
-In my strip down version it all runs. Copying and modifying Dave's ZPS config and things start breaking down. Summary:
-
-sensitivity tests
+In my stripped down version it all runs fine. Copying and modifying Dave's ZPS configuration, things start to break down (always at ts=25).  A quick difference of my namelist_cfg with Dave's shows a few candidates. A summary of a few sensitivity tests wrt the namelist_cfg:
 
 - nn_tra_dta = 0 (fails ts=25; original value 1)
 - ln_isf = false (fails ts=25; original value true)
@@ -13,11 +11,11 @@ sensitivity tests
 - ln_vol = false (fails ts=25; original value true)
 - ln_bdy = false (fails ts=25; original value true)
 
-runoff and geothermal heating switch on or off makes no difference either
+I've also switched of runoff and geothermal heating switch, but it makes no difference either.
 
-after switching out the initial conditions [which incidentally had different names, but appear to be the same data] I turned my attention to the cpp keys. By eliminating keys one by one I've found that key_trabbl appears to be the one that is causing the SZT config to crash.
+Switching out the initial conditions [which incidentally had different names, but appear to be the same data], with no success, I turned my attention to the cpp keys. By eliminating keys one by one I've found that `key_trabbl` appears to be the one that is causing the SZT configuration to crash.
 
-solution: you can still compile with key_trabbl, just set the nameless parameters accordingly (i.e. for SZT set to 0, so the same exe can be used for ZPS or SZT configs). i.e.
+_Solution_: you can still compile with key_trabbl, just set the namelist parameters accordingly (i.e. for SZT set bbl diffusion and advection to 0. This way the same exe can be used for ZPS and SZT configurations). i.e.
 
 ```
 !-----------------------------------------------------------------------
@@ -26,3 +24,5 @@ solution: you can still compile with key_trabbl, just set the nameless parameter
    nn_bbl_ldf  =  0      !  diffusive bbl (=1)   or not (=0)
    nn_bbl_adv  =  0      !  advective bbl (=1/2) or not (=0)
 ```
+
+Why should `trabbl` be an issue in the SZT configuration?
