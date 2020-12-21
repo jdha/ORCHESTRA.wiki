@@ -17,4 +17,12 @@ runoff and geothermal heating switch on or off makes no difference either
 
 after switching out the initial conditions [which incidentally had different names, but appear to be the same data] I turned my attention to the cpp keys. By eliminating keys one by one I've found that key_trabbl appears to be the one that is causing the SZT config to crash.
 
-solution: you can still compile with key_trabbl, just set the nameless parameters accordingly (i.e. for SZT set to 0, so the same exe can be used for ZPS or SZT configs).
+solution: you can still compile with key_trabbl, just set the nameless parameters accordingly (i.e. for SZT set to 0, so the same exe can be used for ZPS or SZT configs). i.e.
+
+```
+!-----------------------------------------------------------------------
+&nambbl        !   bottom boundary layer scheme
+!-----------------------------------------------------------------------
+   nn_bbl_ldf  =  0      !  diffusive bbl (=1)   or not (=0)
+   nn_bbl_adv  =  0      !  advective bbl (=1/2) or not (=0)
+```
