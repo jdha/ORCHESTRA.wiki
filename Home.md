@@ -14,3 +14,5 @@ sensitivity tests
 - ln_bdy = false (fails ts=25; original value true)
 
 runoff and geothermal heating switch on or off makes no difference either
+
+after switching out the initial conditions [which incidentally had different names, but appear to be the same data] I turned my attention to the cpp keys. By eliminating keys one by one I've found that key_trabbl appears to be the one that is causing the SZT config to crash.
