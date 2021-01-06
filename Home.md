@@ -44,3 +44,5 @@ ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the S
 - rn_aht_0         =  1500.  ?  This seems an extremely high value, given that eORCA1 simulations typically use 1000. The N006 global ORCA12 simulation used rn_aht_0         =   125.
 
 - Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT? 
+
+Also check with DM about how to handle leap years in the simulations so that e.g. the 5-day means remain in sync.
