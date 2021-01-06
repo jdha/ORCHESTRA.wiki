@@ -32,15 +32,15 @@ Why should `trabbl` be an issue in the SZT configuration?
 
 Reading through the namelists the following choices warrant further investigation/understanding:
 
-ln_dm2dc = .false.  in DM's JRA forced simulations. Was this the case in the CORE2 ones?
+- ln_dm2dc = .false.  in DM's JRA forced simulations. Was this the case in the CORE2 ones?
 
-ln_full_vel = .true. in DM's simulations. Presumably this is the full velocities being supplied at the northern boundaries? It is currently set to .false. in this repository, but .true. would seem a better choice unless there are sensible reasons otherwise.
+- ln_full_vel = .true. in DM's simulations. Presumably this is the full velocities being supplied at the northern boundaries? It is currently set to .false. in this repository, but .true. would seem a better choice unless there are sensible reasons otherwise.
 
-nn_bbl_ldf and nn_bbl_adv   < see above
+- nn_bbl_ldf and nn_bbl_adv   < see above
 
-ln_traldf_iso switched to ln_traldf_hor   \
-ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the SZT?
+- ln_traldf_iso switched to ln_traldf_hor   \
+- ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the SZT?
 
-rn_aht_0         =  1500.  ?  This seems an extremely high value, given that eORCA1 simulations typically use 1000. The N006 global ORCA12 simulation used rn_aht_0         =   125.
+- rn_aht_0         =  1500.  ?  This seems an extremely high value, given that eORCA1 simulations typically use 1000. The N006 global ORCA12 simulation used rn_aht_0         =   125.
 
-Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT? 
+- Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT? 
