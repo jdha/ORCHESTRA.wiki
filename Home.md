@@ -11,7 +11,7 @@ In my stripped down version it all runs fine. Copying and modifying Dave's ZPS c
 - ln_vol = false (fails ts=25; original value true)
 - ln_bdy = false (fails ts=25; original value true)
 
-I've also switched of runoff and geothermal heating switch, but it makes no difference either.
+I've also switched off runoff and geothermal heating switch, but it makes no difference either.
 
 Switching out the initial conditions [which incidentally had different names, but appear to be the same data], with no success, I turned my attention to the cpp keys. By eliminating keys one by one I've found that `key_trabbl` appears to be the one that is causing the SZT configuration to crash.
 
@@ -26,3 +26,17 @@ _Solution_: you can still compile with key_trabbl, just set the namelist paramet
 ```
 
 Why should `trabbl` be an issue in the SZT configuration?
+
+
+### Queries SZT vs ZPS namelist choices
+
+ln_dm2dc = .false.  in DM's JRA forced simulations. Was this the case in the CORE2 ones?
+
+ln_full_vel = .true. 
+
+nn_bbl_ldf and nn_bbl_adv   < see above
+
+ln_traldf_iso switched to ln_traldf_hor 
+ln_dynldf_hor switched to ln_dynldf_lev
+
+rn_aht_0         =  1500.  ?  The N006 global ORCA12 simulation used rn_aht_0         =   125.
