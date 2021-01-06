@@ -32,11 +32,13 @@ Why should `trabbl` be an issue in the SZT configuration?
 
 ln_dm2dc = .false.  in DM's JRA forced simulations. Was this the case in the CORE2 ones?
 
-ln_full_vel = .true. 
+ln_full_vel = .true. in DM's simulations. 
 
 nn_bbl_ldf and nn_bbl_adv   < see above
 
-ln_traldf_iso switched to ln_traldf_hor 
-ln_dynldf_hor switched to ln_dynldf_lev
+ln_traldf_iso switched to ln_traldf_hor   \
+ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the SZT?
 
 rn_aht_0         =  1500.  ?  The N006 global ORCA12 simulation used rn_aht_0         =   125.
+
+Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT?
