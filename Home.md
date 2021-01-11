@@ -28,7 +28,7 @@ _Solution_: you can still compile with key_trabbl, just set the namelist paramet
 Why should `trabbl` be an issue in the SZT configuration?
 
 
-### Queries SZT vs ZPS namelist choices
+### Queries SZT vs ZPS namelist choices 
 
 Reading through the namelists the following choices warrant further investigation/understanding:
 
@@ -36,7 +36,7 @@ Reading through the namelists the following choices warrant further investigatio
 
 - ln_full_vel = .true. in DM's simulations. Presumably this is the full velocities being supplied at the northern boundaries? It is currently set to .false. in this repository, but .true. would seem a better choice unless there are sensible reasons otherwise.
  
-    - ln_full_vel was switched off as it was causing the model to blow up on the boundary. The purpose of this switch is to decompose the BT and BC velocities from the full 3D BDY velocity file. As a Neumann condition was being used for the BC velocities I've just switch ln_full_vel = .false. so only the 2D barotropic BDY files are read in.
+    - (JDHA) ln_full_vel was switched off as it was causing the model to blow up on the boundary. The purpose of this switch is to decompose the BT and BC velocities from the full 3D BDY velocity file. As a Neumann condition was being used for the BC velocities I've just switch ln_full_vel = .false. so only the 2D barotropic BDY files are read in.
 
 - nn_bbl_ldf and nn_bbl_adv   < see above, N006 used ...ldf = 1 and ...adv = 0
 
