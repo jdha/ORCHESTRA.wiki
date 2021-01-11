@@ -44,6 +44,8 @@ Reading through the namelists the following choices warrant further investigatio
 ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the SZT?
 
 - rn_aht_0         =  1500.  ?  This seems an extremely high value, given that eORCA1 simulations typically use 1000. The N006 global ORCA12 simulation used rn_aht_0         =   125.
+ 
+    - DRM : For the particular revision the viscosities/diffusivities are set as if the model has a grid spacing 1 degree at the Equator. The value of 1500 gets scaled down to 125 in ldf_tra_init of ldftra.F90. For viscosity this takes place in is ldf_dyn_init of ldfdyn.F90. The specified time-space variation (nn_aht_ijk_t/nn_ahm_ijk_t=20) results in a call to ldf_c2d in ldfc1d_c2d.F90.
 
 - Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT? 
 
