@@ -35,6 +35,8 @@ Reading through the namelists the following choices warrant further investigatio
 - ln_dm2dc = .false.  in DM's JRA forced simulations. Was this the case in the CORE2 ones?
 
 - ln_full_vel = .true. in DM's simulations. Presumably this is the full velocities being supplied at the northern boundaries? It is currently set to .false. in this repository, but .true. would seem a better choice unless there are sensible reasons otherwise.
+ 
+    - ln_full_vel was switched off as it was causing the model to blow up on the boundary. The purpose of this switch is to decompose the BT and BC velocities from the full 3D BDY velocity file. As a Neumann condition was being used for the BC velocities I've just switch ln_full_vel = .false. so only the 2D barotropic BDY files are read in.
 
 - nn_bbl_ldf and nn_bbl_adv   < see above, N006 used ...ldf = 1 and ...adv = 0
 
@@ -45,4 +47,4 @@ ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the S
 
 - Check with DM what the benefits of the MUSCL scheme are - should this be switched for SZT? 
 
-Also check with DM about how to handle leap years in the simulations so that e.g. the 5-day means remain in sync.
+Also check with DM about how to handle leap years in the simulations so that e.g. the 5-day means remain in sync and also clarify the method for the spin-up of the ice
