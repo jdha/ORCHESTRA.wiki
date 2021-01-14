@@ -46,6 +46,7 @@ Reading through the namelists the following choices warrant further investigatio
 
 - ln_traldf_iso switched to ln_traldf_hor    | \
 ln_dynldf_hor switched to ln_dynldf_lev   | Are these required changes for the SZT?
+ln_dynldf_hor is not coded for SZT
 
 - rn_aht_0         =  1500.  ?  This seems an extremely high value, given that eORCA1 simulations typically use 1000. The N006 global ORCA12 simulation used rn_aht_0         =   125.
  
